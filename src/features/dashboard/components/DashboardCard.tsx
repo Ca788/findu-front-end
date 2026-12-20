@@ -24,18 +24,16 @@ export function DashboardCard({ title, subtitle, action, children, className }: 
         display: 'flex',
         flexDirection: 'column',
         gap: 1.5,
-        borderRadius: '14px',
-        px: 2,
-        py: 2,
+        borderRadius: 0,
+        px: 2.25,
+        py: 2.25,
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
         <Box sx={{ minWidth: 0 }}>
-          <Typography sx={{ fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.3 }}>
-            {title}
-          </Typography>
+          <Typography sx={{ fontSize: 19, lineHeight: 1.3 }}>{title}</Typography>
           {subtitle && (
-            <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+            <Typography variant="overline" color="text.secondary" sx={{ display: 'block' }}>
               {subtitle}
             </Typography>
           )}

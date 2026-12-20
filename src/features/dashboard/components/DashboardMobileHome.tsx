@@ -13,6 +13,8 @@ import { CycleTransition } from '@/features/dashboard/components/CycleTransition
 import { useStatement } from '@/features/statements/hooks/useStatement';
 import { AccountBalanceMetrics } from '@/features/statements/components/AccountBalanceCard';
 import { DashboardInsights } from '@/features/insights/components/DashboardInsights';
+import { FirstStepsCard } from '@/features/engagement/components/FirstStepsCard';
+import { StreakCard } from '@/features/engagement/components/StreakCard';
 
 export function DashboardMobileHome() {
   const cycle = useDashboardMonth();
@@ -30,6 +32,9 @@ export function DashboardMobileHome() {
           Erro ao carregar extrato do mês.
         </Alert>
       )}
+
+      <FirstStepsCard statement={statementQuery.data} />
+      <StreakCard />
 
       <CycleTransition cycle={cycle}>
         <Stack spacing={2.25} className="min-w-0">

@@ -15,18 +15,18 @@ import ListItemText from '@mui/material/ListItemText';
 import Stack from '@mui/material/Stack';
 import { ListSkeleton } from '@/components/common/ListSkeleton';
 import Typography from '@mui/material/Typography';
-import { alpha } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/CloseRounded';
 import EditIcon from '@mui/icons-material/EditOutlined';
 import ArchiveIcon from '@mui/icons-material/ArchiveOutlined';
 import UnarchiveIcon from '@mui/icons-material/UnarchiveOutlined';
 import { DataPagination } from '@/components/common/DataPagination';
+import { BoxAutoDepositSection } from '@/features/engagement/components/BoxAutoDepositSection';
 import { useDevice } from '@/hooks/useDevice';
 import { formatBRL } from '@/utils/currency';
 import { formatDateTimeBR } from '@/utils/date';
 import { useBoxMovements } from '@/features/boxes/hooks/useBoxes';
 import { BoxIllustrationView } from '@/features/boxes/components/BoxIllustrationView';
-import { BoxProgressBar, boxAccent, boxProgress } from '@/features/boxes/components/BoxProgressBar';
+import { BoxProgressBar, boxProgress } from '@/features/boxes/components/BoxProgressBar';
 import {
   BOX_KIND_LABELS,
   BOX_MOVEMENT_LABELS,
@@ -68,13 +68,12 @@ export function BoxDetailDialog({ open, box, onClose, onEdit, onMove, onArchive 
 
   const movements = data?.data ?? [];
   const totalCount = data?.pagination.totalCount ?? 0;
-  const accent = boxAccent(box ?? { color: null, illustration_key: 'piggy' });
   const { hasTarget, percent, completed } = boxProgress(box ?? {});
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" fullScreen={!isDesktop}>
       <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pr: 1 }}>
-        <Typography component="span" variant="h6" noWrap sx={{ fontWeight: 700 }}>
+        <Typography component="span" noWrap sx={{ fontSize: 22 }}>
           {box?.name}
         </Typography>
         <IconButton aria-label="Fechar" onClick={onClose}>
@@ -87,12 +86,11 @@ export function BoxDetailDialog({ open, box, onClose, onEdit, onMove, onArchive 
           sx={{
             p: 3,
             alignItems: 'center',
-            background: `linear-gradient(180deg, ${alpha(accent, 0.22)} 0%, transparent 100%)`,
           }}
         >
           <BoxIllustrationView illustrationKey={box?.illustration_key} size={160} />
           <Chip size="small" label={box ? BOX_KIND_LABELS[box.kind] : ''} />
-          <Typography variant="h4" sx={{ color: accent, fontWeight: 800 }}>
+          <Typography sx={{ fontSize: 38, lineHeight: 1.1 }}>
             {formatBRL(box?.balance)}
           </Typography>
           {box && hasTarget && (
@@ -109,6 +107,10 @@ export function BoxDetailDialog({ open, box, onClose, onEdit, onMove, onArchive 
               {box.notes}
             </Typography>
           )}
+        </Stack>
+        <Divider />
+        <Stack sx={{ px: 2, py: 2 }}>
+          <BoxAutoDepositSection boxId={box?.id} />
         </Stack>
         <Divider />
         <Stack sx={{ px: 2, pt: 2 }} spacing={1}>
@@ -173,7 +175,6 @@ export function BoxDetailDialog({ open, box, onClose, onEdit, onMove, onArchive 
               variant="contained"
               onClick={() => onMove(box)}
               disabled={box.archived}
-              sx={{ bgcolor: accent, '&:hover': { bgcolor: accent, filter: 'brightness(0.92)' } }}
             >
               Guardar ou resgatar
             </Button>

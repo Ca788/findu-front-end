@@ -14,6 +14,8 @@ import { useStatement } from '@/features/statements/hooks/useStatement';
 import { AccountBalanceMetrics } from '@/features/statements/components/AccountBalanceCard';
 import { StatementSideLists } from '@/features/statements/components/StatementSideLists';
 import { DashboardInsights } from '@/features/insights/components/DashboardInsights';
+import { FirstStepsCard } from '@/features/engagement/components/FirstStepsCard';
+import { StreakCard } from '@/features/engagement/components/StreakCard';
 
 const GAP = 2.5;
 
@@ -35,6 +37,18 @@ export function DashboardDesktopHome() {
           Erro ao carregar extrato do mês.
         </Alert>
       )}
+
+      <Box
+        sx={{
+          display: 'grid',
+          gap: GAP,
+          alignItems: 'stretch',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        }}
+      >
+        <FirstStepsCard statement={statementQuery.data} />
+        <StreakCard />
+      </Box>
 
       <Box
         sx={{

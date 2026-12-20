@@ -26,6 +26,8 @@ import { BoxCard } from '@/features/boxes/components/BoxCard';
 import { BoxDetailDialog } from '@/features/boxes/components/BoxDetailDialog';
 import { BoxFormDialog } from '@/features/boxes/components/BoxFormDialog';
 import { BoxMoveDialog } from '@/features/boxes/components/BoxMoveDialog';
+import { BoxMilestoneDialog } from '@/features/engagement/components/BoxMilestoneDialog';
+import { useBoxMilestone } from '@/features/engagement/hooks/useBoxMilestone';
 import {
   BOX_KIND_LABELS,
   BOX_KINDS,
@@ -48,6 +50,7 @@ export function BoxesPage() {
   const { data, isLoading, isError } = useBoxes({ page, perPage, kind, archived });
 
   const boxes = data?.data ?? EMPTY_BOXES;
+  const milestone = useBoxMilestone(boxes);
   const totalCount = data?.pagination.totalCount ?? 0;
   const selected = useMemo(
     () => boxes.find((item) => item.id === dialogs.selected?.id) ?? dialogs.selected,
@@ -275,6 +278,7 @@ export function BoxesPage() {
         onClose={() => (selected ? dialogs.openDetail(selected) : dialogs.close())}
         onConfirm={handleArchive}
       />
+      <BoxMilestoneDialog pending={milestone.pending} onClose={milestone.dismiss} />
       </Stack>
     </>
   );

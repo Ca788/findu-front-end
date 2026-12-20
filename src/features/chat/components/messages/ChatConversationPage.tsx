@@ -25,6 +25,7 @@ import { ChatGreeting } from '@/features/chat/components/screen/ChatGreeting';
 import { ChatLayout } from '@/features/chat/components/screen/ChatLayout';
 import { SuggestedPromptsSwiper } from '@/features/chat/components/screen/SuggestedPromptsSwiper';
 import type { ChatSuggestedPrompt } from '@/features/chat/constants/chatSuggestedPrompts';
+import { useMarkFirstStep } from '@/features/engagement/hooks/useFirstSteps';
 import { takeAssistantHandoff } from '@/features/assistant/constants/assistantHandoff';
 import type {
   ChatMessage,
@@ -85,9 +86,14 @@ export function ChatConversationPage({ conversationId: initialId }: ChatConversa
     [addOptimistic, createConversation, markOptimisticFailed, showError],
   );
 
+  const markFirstStep = useMarkFirstStep();
+
   const handleSubmit = useCallback(
-    (input: SendMessageInput) => (conversationId ? send(input) : startConversation(input)),
-    [conversationId, send, startConversation],
+    (input: SendMessageInput) => {
+      markFirstStep('first-chat');
+      return conversationId ? send(input) : startConversation(input);
+    },
+    [conversationId, markFirstStep, send, startConversation],
   );
 
   // Pergunta feita na caixa flutuante do desktop: o chat em tela cheia a envia.
