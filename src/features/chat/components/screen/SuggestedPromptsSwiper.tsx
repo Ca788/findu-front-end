@@ -69,7 +69,7 @@ export function SuggestedPromptsSwiper({
             aria-label={prompt.label}
             disabled={disabled}
             onClick={() => onSelectPrompt?.(prompt)}
-            sx={(theme) => ({
+            sx={{
               flex: '0 0 auto',
               width: { xs: 132, sm: 168 },
               scrollSnapAlign: 'start',
@@ -80,30 +80,30 @@ export function SuggestedPromptsSwiper({
               textAlign: 'left',
               px: { xs: 1.15, sm: 1.5 },
               py: { xs: 1, sm: 1.25 },
-              borderRadius: { xs: 2, sm: 2.5 },
+              borderRadius: 0,
               border: '1px solid',
               borderColor: 'divider',
-              bgcolor:
-                theme.palette.mode === 'dark'
-                  ? 'rgba(255,255,255,0.04)'
-                  : 'background.paper',
+              bgcolor: 'background.paper',
               color: 'text.primary',
               cursor: disabled ? 'default' : 'pointer',
               appearance: 'none',
               WebkitAppearance: 'none',
               font: 'inherit',
               opacity: disabled ? 0.55 : 1,
+              '&:hover': disabled
+                ? undefined
+                : { borderColor: 'text.primary' },
               '&:focus-visible': {
                 outline: '2px solid',
-                outlineColor: 'primary.main',
+                outlineColor: 'text.primary',
                 outlineOffset: 2,
               },
-            })}
+            }}
           >
-            <Icon sx={{ fontSize: { xs: 16, sm: 18 }, color: 'primary.main' }} />
+            <Icon sx={{ fontSize: { xs: 16, sm: 18 }, color: 'text.secondary' }} />
             <Typography
               component="span"
-              sx={{ fontSize: { xs: 12.5, sm: 13 }, fontWeight: 600, lineHeight: 1.25 }}
+              sx={{ fontSize: { xs: 14, sm: 15 }, lineHeight: 1.25 }}
             >
               {prompt.label}
             </Typography>

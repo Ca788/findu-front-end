@@ -13,6 +13,7 @@ function ResetPasswordRoute() {
 
   return (
     <AuthFormShell
+      eyebrow="Recuperar acesso"
       title="Definir nova senha"
       description="Escolha uma nova senha para sua conta."
     >
@@ -31,10 +32,10 @@ export default function ResetPasswordPage() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            bgcolor: '#0B1220',
+            bgcolor: 'secondary.main',
           }}
         >
-          <CircularProgress sx={{ color: '#fff' }} />
+          <CircularProgress sx={{ color: '#FFFFFF' }} />
         </Box>
       }
     >

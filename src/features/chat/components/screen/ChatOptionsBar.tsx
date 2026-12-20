@@ -69,7 +69,7 @@ export function ChatOptionsBar({
           fontWeight: 600,
           fontSize: 15,
           px: 1,
-          borderRadius: 999,
+          borderRadius: 0,
           minWidth: 0,
         }}
       >
@@ -99,7 +99,7 @@ export function ChatOptionsBar({
         onClose={() => setAnchor(null)}
         slotProps={{
           paper: {
-            sx: { minWidth: 260, maxWidth: 320, borderRadius: 2.5 },
+            sx: { minWidth: 260, maxWidth: 320, borderRadius: 0 },
           },
         }}
       >

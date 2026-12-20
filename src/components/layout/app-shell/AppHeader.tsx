@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Avatar from '@mui/material/Avatar';
+import { FinduMark } from '@/components/brand/FinduMark';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
@@ -10,7 +11,6 @@ import Typography from '@mui/material/Typography';
 import ArrowBackIcon from '@mui/icons-material/ArrowBackRounded';
 import AddIcon from '@mui/icons-material/AddRounded';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
-import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import { UserMenu } from '@/features/auth/components/userMenu/UserMenu';
 import { ThemeToggleButton } from '@/components/common/ThemeToggleButton';
 import { NotificationBell } from '@/features/notifications/components/NotificationBell';
@@ -61,24 +61,21 @@ export function AppHeader() {
           }}
         >
           <Avatar
+            variant="square"
             sx={{
               width: 36,
               height: 36,
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
+              bgcolor: 'text.primary',
+              color: 'background.paper',
             }}
           >
-            <AutoAwesomeOutlinedIcon sx={{ fontSize: 18 }} />
+            <FinduMark size={22} simple />
           </Avatar>
           <Box sx={{ minWidth: 0 }}>
             <Typography
               component="p"
-              sx={{
-                fontWeight: 650,
-                fontSize: 16,
-                letterSpacing: '-0.02em',
-                lineHeight: 1.15,
-              }}
+              className="findu-title"
+              sx={{ fontSize: 16, lineHeight: 1.15 }}
             >
               Findu
             </Typography>

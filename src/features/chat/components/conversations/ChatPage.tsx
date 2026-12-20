@@ -85,7 +85,7 @@ export function ChatPage() {
           href={AppRoutePaths.CHAT}
           variant="contained"
           startIcon={<AddIcon />}
-          sx={{ borderRadius: 999 }}
+          sx={{ borderRadius: 0 }}
         >
           Nova
         </Button>
@@ -115,7 +115,7 @@ export function ChatPage() {
               setArchiveTarget(conversation);
             }}
             sx={{
-              borderRadius: 2,
+              borderRadius: 0,
               px: 1.5,
               py: 1.25,
             }}

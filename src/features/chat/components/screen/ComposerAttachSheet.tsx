@@ -78,7 +78,7 @@ export function ComposerAttachSheet({
         sx={{
           width: 40,
           height: 4,
-          borderRadius: 999,
+          borderRadius: 0,
           bgcolor: 'divider',
           mx: 'auto',
           mb: 2.5,
@@ -113,7 +113,7 @@ export function ComposerAttachSheet({
               justifyContent: 'center',
               gap: 1,
               minHeight: 96,
-              borderRadius: 3.5,
+              borderRadius: 0,
               bgcolor:
                 theme.palette.mode === 'dark'
                   ? 'rgba(255,255,255,0.06)'
@@ -157,7 +157,7 @@ export function ComposerAttachSheet({
               textAlign: 'left',
               px: 1,
               py: 1.25,
-              borderRadius: 2,
+              borderRadius: 0,
               color: 'text.primary',
               '&:hover': { bgcolor: 'action.hover' },
               '&:disabled': { opacity: 0.5 },

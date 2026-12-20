@@ -119,7 +119,7 @@ export function RecentConversationsDrawer({
             gap: 0.75,
             px: 1.5,
             py: 0.85,
-            borderRadius: 999,
+            borderRadius: 0,
             textDecoration: 'none',
             color: 'text.primary',
             bgcolor: 'action.hover',

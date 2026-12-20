@@ -24,7 +24,7 @@ function defaultTitle(conversation: Conversation): string {
 export function ConversationCard({ conversation, onArchive }: ConversationCardProps) {
   const href = AppRoutePaths.chatConversation(conversation.id);
   return (
-    <Paper className="flex items-center gap-3 rounded-2xl px-4 py-3">
+    <Paper className="flex items-center gap-3 px-4 py-3">
       <Link href={href} className="flex flex-1 min-w-0 items-center gap-3 no-underline text-inherit">
         <div className="flex flex-1 min-w-0 flex-col">
           <Typography variant="body1" className="font-medium truncate">

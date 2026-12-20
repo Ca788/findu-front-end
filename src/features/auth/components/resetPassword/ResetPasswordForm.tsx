@@ -16,6 +16,7 @@ import Alert from '@mui/material/Alert';
 import { resetPassword } from '@/features/auth/gateway/auth.gateway';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AppRoutePaths } from '@/constants/AppRoutePaths';
+import { editorialFieldSx } from '@/features/auth/components/authFieldSx';
 import {
   AppErrorResultMapper,
   type ErrorResponse,
@@ -94,6 +95,8 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           {...register('password')}
           error={!!errors.password}
           helperText={errors.password?.message}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={editorialFieldSx}
         />
         <TextField
           label="Confirmar nova senha"
@@ -103,6 +106,8 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           {...register('passwordConfirmation')}
           error={!!errors.passwordConfirmation}
           helperText={errors.passwordConfirmation?.message}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={editorialFieldSx}
         />
         <Button
           type="submit"

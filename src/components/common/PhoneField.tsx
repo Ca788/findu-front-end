@@ -12,6 +12,7 @@ interface PhoneFieldProps {
   helperText?: string;
   disabled?: boolean;
   sx?: TextFieldProps['sx'];
+  slotProps?: TextFieldProps['slotProps'];
 }
 
 export function PhoneField({
@@ -23,6 +24,7 @@ export function PhoneField({
   helperText,
   disabled,
   sx,
+  slotProps,
 }: PhoneFieldProps) {
   return (
     <TextField
@@ -39,6 +41,7 @@ export function PhoneField({
       error={error}
       helperText={helperText}
       sx={sx}
+      slotProps={slotProps}
     />
   );
 }

@@ -15,6 +15,7 @@ import Link from '@mui/material/Link';
 import { useRegister } from '@/features/auth/hooks/useRegister';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AppRoutePaths } from '@/constants/AppRoutePaths';
+import { editorialFieldSx } from '@/features/auth/components/authFieldSx';
 import type { AppErrorResult } from '@/infrastructure/AppResponse';
 import { optionalPhoneSchema, phoneDigits, requiredEmailSchema } from '@/utils/maskedInput';
 
@@ -87,6 +88,8 @@ export function RegisterForm() {
           {...register('name')}
           error={!!errors.name}
           helperText={errors.name?.message}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={editorialFieldSx}
         />
         <Controller
           name="email"
@@ -99,6 +102,8 @@ export function RegisterForm() {
               onBlur={field.onBlur}
               error={!!fieldState.error}
               helperText={fieldState.error?.message}
+              slotProps={{ inputLabel: { shrink: true } }}
+              sx={editorialFieldSx}
             />
           )}
         />
@@ -113,6 +118,8 @@ export function RegisterForm() {
               onBlur={field.onBlur}
               error={!!fieldState.error}
               helperText={fieldState.error?.message}
+              slotProps={{ inputLabel: { shrink: true } }}
+              sx={editorialFieldSx}
             />
           )}
         />
@@ -124,6 +131,8 @@ export function RegisterForm() {
           {...register('password')}
           error={!!errors.password}
           helperText={errors.password?.message}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={editorialFieldSx}
         />
         <TextField
           label="Confirmar senha"
@@ -133,6 +142,8 @@ export function RegisterForm() {
           {...register('passwordConfirmation')}
           error={!!errors.passwordConfirmation}
           helperText={errors.passwordConfirmation?.message}
+          slotProps={{ inputLabel: { shrink: true } }}
+          sx={editorialFieldSx}
         />
         <Button
           type="submit"

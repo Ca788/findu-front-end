@@ -12,6 +12,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVertRounded';
 import DeleteIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import Box from '@mui/material/Box';
 import { formatBRL } from '@/utils/currency';
+import { useHiddenValues } from '@/features/preferences/HiddenValuesProvider';
 import type { Transaction } from '@/features/transactions/models/transaction.model';
 
 interface EntryRowProps {
@@ -37,9 +38,10 @@ export function EntryRow({
   onDelete,
   isToggling,
 }: EntryRowProps) {
+  const { mask } = useHiddenValues();
   const paid = entry.status === 'paid';
   const amount = Number(entry.amount);
-  const amountColor = entry.transaction_type === 'income' ? 'success.main' : 'error.main';
+  const amountColor = entry.transaction_type === 'income' ? 'success.main' : 'text.primary';
   const source = sourceLabel(entry);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 
@@ -49,11 +51,10 @@ export function EntryRow({
         display: 'flex',
         alignItems: 'center',
         gap: 1,
-        px: 1.25,
+        px: 0,
         py: 1.25,
-        borderRadius: 3,
-        bgcolor: 'background.paper',
-        border: '1px solid',
+        minHeight: 64,
+        borderBottom: '1px solid',
         borderColor: 'divider',
       }}
     >
@@ -91,9 +92,8 @@ export function EntryRow({
       >
         <Box sx={{ minWidth: 0, flex: 1 }}>
           <Typography
-            variant="body2"
             sx={{
-              fontWeight: 600,
+              fontSize: 17,
               textDecoration: paid ? 'line-through' : 'none',
               color: paid ? 'text.disabled' : 'text.primary',
               lineHeight: 1.3,
@@ -109,18 +109,16 @@ export function EntryRow({
         </Box>
 
         <Typography
-          variant="body2"
           sx={{
             flexShrink: 0,
             whiteSpace: 'nowrap',
+            fontSize: 17,
             color: paid ? 'text.disabled' : amountColor,
             fontVariantNumeric: 'tabular-nums',
-            fontWeight: 700,
             textDecoration: paid ? 'line-through' : 'none',
           }}
         >
-          {entry.transaction_type === 'expense' ? '−' : '+'}
-          {formatBRL(amount)}
+          {mask(`${entry.transaction_type === 'expense' ? '− ' : '+ '}${formatBRL(amount)}`)}
         </Typography>
       </Box>
 

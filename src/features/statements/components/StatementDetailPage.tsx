@@ -27,8 +27,12 @@ import { EntryRow } from '@/features/statements/components/EntryRow';
 import { EntryFormDialog } from '@/features/statements/components/EntryFormDialog';
 import { StatementEntriesFilters } from '@/features/statements/components/StatementEntriesFilters';
 import { StatementKpis } from '@/features/statements/components/StatementKpis';
-import { StatementMonthSwitcher } from '@/features/statements/components/StatementMonthSwitcher';
+import { StatementViewTabs } from '@/features/statements/components/StatementViewTabs';
+import { EntryDaySection } from '@/features/statements/components/EntryDaySection';
 import { StatementSideLists } from '@/features/statements/components/StatementSideLists';
+import { StatementBand } from '@/features/statements/components/StatementBand';
+import { applyView, viewOf } from '@/features/statements/models/entryView.model';
+import { groupEntriesByDay } from '@/features/statements/utils/groupByDay';
 import {
   DEFAULT_ENTRY_FILTERS,
   filterStatementEntries,
@@ -128,27 +132,31 @@ export function StatementDetailPage({ month }: StatementDetailPageProps) {
     () => filterStatementEntries(entries, filters),
     [entries, filters],
   );
-  const pendingEntries = filteredEntries.filter((entry) => entry.status === 'pending');
-  const paidEntries = filteredEntries.filter((entry) => entry.status === 'paid');
+  const dayGroups = useMemo(() => groupEntriesByDay(filteredEntries), [filteredEntries]);
 
   return (
-    <Stack spacing={{ xs: 2.5, sm: 3 }} className="pb-24 sm:pb-0">
-      <Stack spacing={1.5}>
-        <StatementMonthSwitcher month={month} onChange={goToMonth} />
-        {!isMobile && (
-          <div className="flex justify-end">
-            <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate}>
-              Novo lançamento
-            </Button>
-          </div>
-        )}
-      </Stack>
+    <>
+      <StatementBand month={month} statement={statement} onChangeMonth={goToMonth} />
+
+      <Stack spacing={{ xs: 2.5, sm: 3 }} className="pb-24 sm:pb-0">
+      {!isMobile && (
+        <div className="flex justify-end">
+          <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate}>
+            Novo lançamento
+          </Button>
+        </div>
+      )}
 
       {query.isError && <Alert severity="error">Erro ao carregar o extrato.</Alert>}
 
       <StatementKpis statement={statement} />
 
       <Stack spacing={2}>
+        <StatementViewTabs
+          value={viewOf(filters)}
+          onChange={(next) => setFilters((current) => applyView(current, next))}
+        />
+
         <StatementEntriesFilters
           filters={filters}
           onChange={setFilters}
@@ -168,12 +176,9 @@ export function StatementDetailPage({ month }: StatementDetailPageProps) {
           </Typography>
         )}
 
-        {pendingEntries.length > 0 && (
-          <Stack spacing={1.25}>
-            <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 1 }}>
-              Pendentes · {pendingEntries.length}
-            </Typography>
-            {pendingEntries.map((entry) => (
+        {dayGroups.map((group) => (
+          <EntryDaySection key={group.key} group={group}>
+            {group.entries.map((entry) => (
               <EntryRow
                 key={entry.id}
                 entry={entry}
@@ -183,26 +188,9 @@ export function StatementDetailPage({ month }: StatementDetailPageProps) {
                 isToggling={markPaid.isPending || markPending.isPending}
               />
             ))}
-          </Stack>
-        )}
+          </EntryDaySection>
+        ))}
 
-        {paidEntries.length > 0 && (
-          <Stack spacing={1.25}>
-            <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: 1 }}>
-              Pagos · {paidEntries.length}
-            </Typography>
-            {paidEntries.map((entry) => (
-              <EntryRow
-                key={entry.id}
-                entry={entry}
-                onToggle={handleToggle}
-                onEdit={openEdit}
-                onDelete={setDeleting}
-                isToggling={markPaid.isPending || markPending.isPending}
-              />
-            ))}
-          </Stack>
-        )}
       </Stack>
 
       {!isMobile && <StatementSideLists statement={statement} />}
@@ -243,6 +231,7 @@ export function StatementDetailPage({ month }: StatementDetailPageProps) {
           <AddIcon />
         </Fab>
       )}
-    </Stack>
+      </Stack>
+    </>
   );
 }

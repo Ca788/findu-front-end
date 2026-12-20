@@ -58,7 +58,7 @@ export function StructuredMessage({
     >
       <Box
         sx={{
-          borderRadius: { xs: 2, sm: 2.5 },
+          borderRadius: 0,
           border: '1px solid',
           borderColor: 'divider',
           bgcolor: 'background.paper',
@@ -138,7 +138,7 @@ export function StructuredMessage({
                     textTransform: 'none',
                     fontWeight: 600,
                     fontSize: { xs: 12.5, sm: 13 },
-                    borderRadius: 999,
+                    borderRadius: 0,
                     px: { xs: 1.25, sm: 1.5 },
                     py: { xs: 0.35, sm: 0.5 },
                     minHeight: { xs: 30, sm: 32 },

@@ -71,23 +71,19 @@ export function MessageBubble({
       }}
     >
       <Box
-        sx={(theme) => ({
+        sx={{
           maxWidth: { xs: '88%', sm: '78%' },
-          px: 2,
-          py: 1.25,
-          borderRadius: isUser ? '22px 22px 6px 22px' : '22px 22px 22px 6px',
-          bgcolor: isUser
-            ? theme.palette.mode === 'dark'
-              ? 'rgba(255,255,255,0.1)'
-              : 'primary.main'
-            : 'transparent',
-          color: isUser
-            ? theme.palette.mode === 'dark'
-              ? 'text.primary'
-              : 'primary.contrastText'
-            : 'text.primary',
+          px: isUser ? 2 : 0,
+          py: isUser ? 1.25 : 0.25,
+          borderRadius: 0,
+          bgcolor: isUser ? 'text.primary' : 'transparent',
+          color: isUser ? 'background.paper' : 'text.primary',
+          borderLeft: isUser ? 'none' : '1px solid',
+          borderColor: 'divider',
+          pl: isUser ? 2 : 1.75,
+          fontSize: 17,
           wordBreak: 'break-word',
-        })}
+        }}
       >
         {hasAudio && (
           <Box sx={{ mb: hasAudio && hasBody && !isUser ? 1 : 0 }}>

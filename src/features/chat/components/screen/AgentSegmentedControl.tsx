@@ -96,7 +96,7 @@ function AgentPill({ agent, selected, onClick, disabled }: AgentPillProps) {
         gap: 0.75,
         px: 1.5,
         py: 0.75,
-        borderRadius: 999,
+        borderRadius: 0,
         cursor: disabled ? 'not-allowed' : 'pointer',
         userSelect: 'none',
         fontFamily: 'inherit',

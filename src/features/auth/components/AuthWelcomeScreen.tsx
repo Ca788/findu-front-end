@@ -5,129 +5,83 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { AppRoutePaths } from '@/constants/AppRoutePaths';
+import { AuthScreenShell } from '@/features/auth/components/AuthScreenShell';
+import { FONT_LABEL } from '@/theme/tokens';
 
 export function AuthWelcomeScreen() {
   return (
-    <Box
-      sx={{
-        position: 'relative',
-        minHeight: '100dvh',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-end',
-        overflow: 'hidden',
-        bgcolor: '#0B1220',
-      }}
-    >
+    <AuthScreenShell>
       <Box
-        component="img"
-        src="/auth/hero.jpg"
-        alt=""
         sx={{
-          position: 'absolute',
-          inset: 0,
           width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: 'center',
-        }}
-      />
-      <Box
-        sx={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'linear-gradient(180deg, rgba(11,18,32,0.15) 0%, rgba(11,18,32,0.45) 42%, rgba(11,18,32,0.92) 78%, #0B1220 100%)',
-        }}
-      />
-
-      <Box
-        sx={{
-          position: 'relative',
-          zIndex: 1,
-          px: 3,
-          pt: 4,
-          pb: 'calc(2rem + var(--app-safe-bottom, 0px))',
+          maxWidth: 820,
+          boxSizing: 'border-box',
+          bgcolor: 'secondary.main',
+          border: '1px solid rgba(255,255,255,0.7)',
+          color: '#FFFFFF',
+          px: { xs: 3, md: 8 },
+          py: { xs: 5, md: 6.5 },
           display: 'flex',
           flexDirection: 'column',
-          gap: 2.5,
-          maxWidth: 480,
-          width: '100%',
-          mx: 'auto',
+          alignItems: 'center',
+          gap: 3.75,
+          textAlign: 'center',
         }}
       >
         <Typography
-          component="h1"
+          component="p"
           sx={{
-            fontSize: { xs: '3.4rem', sm: '4rem' },
-            fontWeight: 800,
-            letterSpacing: '-0.04em',
-            lineHeight: 0.95,
-            color: '#fff',
+            bgcolor: '#FFFFFF',
+            color: '#1A1416',
+            px: 1.5,
+            py: 0.875,
+            fontFamily: FONT_LABEL,
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
           }}
         >
-          Findu
+          Finanças pessoais · Assistente
         </Typography>
+
         <Typography
-          sx={{
-            color: 'rgba(255,255,255,0.82)',
-            fontSize: 17,
-            lineHeight: 1.45,
-            maxWidth: 320,
-          }}
+          component="h1"
+          sx={{ fontSize: 'clamp(34px, 4.4vw, 62px)', lineHeight: 1.08 }}
         >
           Suas finanças com clareza e um assistente que realmente ajuda.
         </Typography>
 
-        <StackButtons />
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: 'center' }}>
+          <Button
+            component={NextLink}
+            href={AppRoutePaths.REGISTER}
+            sx={{
+              height: 54,
+              minWidth: 200,
+              bgcolor: '#FFFFFF',
+              color: '#1A1416',
+              border: '1px solid #FFFFFF',
+              '&:hover': { bgcolor: '#FFFFFF', opacity: 0.9 },
+            }}
+          >
+            Cadastre-se
+          </Button>
+          <Button
+            component={NextLink}
+            href={AppRoutePaths.LOGIN}
+            sx={{
+              height: 54,
+              minWidth: 200,
+              color: '#FFFFFF',
+              border: '1px solid rgba(255,255,255,0.55)',
+              '&:hover': { borderColor: '#FFFFFF' },
+            }}
+          >
+            Entrar
+          </Button>
+        </Box>
       </Box>
-    </Box>
-  );
-}
-
-function StackButtons() {
-  return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, mt: 1 }}>
-      <Button
-        component={NextLink}
-        href={AppRoutePaths.REGISTER}
-        variant="contained"
-        size="large"
-        fullWidth
-        sx={{
-          py: 1.5,
-          borderRadius: 999,
-          fontWeight: 700,
-          fontSize: 16,
-          textTransform: 'none',
-          bgcolor: '#2F6FE0',
-          '&:hover': { bgcolor: '#2560C7' },
-        }}
-      >
-        Cadastre-se
-      </Button>
-      <Button
-        component={NextLink}
-        href={AppRoutePaths.LOGIN}
-        variant="outlined"
-        size="large"
-        fullWidth
-        sx={{
-          py: 1.5,
-          borderRadius: 999,
-          fontWeight: 700,
-          fontSize: 16,
-          textTransform: 'none',
-          color: '#fff',
-          borderColor: 'rgba(255,255,255,0.55)',
-          '&:hover': {
-            borderColor: '#fff',
-            bgcolor: 'rgba(255,255,255,0.08)',
-          },
-        }}
-      >
-        Entre
-      </Button>
-    </Box>
+    </AuthScreenShell>
   );
 }

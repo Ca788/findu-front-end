@@ -27,6 +27,7 @@ export default function Home() {
           alignItems: 'center',
           justifyContent: 'center',
           minHeight: '100dvh',
+          bgcolor: 'background.default',
         }}
       >
         <CircularProgress />

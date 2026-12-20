@@ -183,19 +183,17 @@ export function ChatComposer({
     >
       {inAudioMode && isRecording && (
         <Box
-          sx={(theme) => ({
+          sx={{
             mb: 1,
             mx: 'auto',
             maxWidth: 420,
             px: 2,
             py: 1.1,
-            borderRadius: 2.5,
+            borderRadius: 0,
             textAlign: 'center',
-            bgcolor:
-              theme.palette.mode === 'dark'
-                ? 'rgba(255,255,255,0.1)'
-                : 'grey.100',
-          })}
+            border: '1px solid',
+            borderColor: 'divider',
+          }}
         >
           <Typography variant="caption" sx={{ fontSize: 12.5, color: 'text.primary' }}>
             Quando terminar de falar, toque em &quot;Parar&quot; ou &quot;Enviar&quot;
@@ -224,20 +222,16 @@ export function ChatComposer({
           gap: 0.5,
           px: 1,
           py: 0.65,
-          minHeight: 52,
-          borderRadius: 999,
-          bgcolor:
-            theme.palette.mode === 'dark'
-              ? 'rgba(255,255,255,0.06)'
-              : 'background.paper',
+          minHeight: 54,
+          borderRadius: 0,
+          bgcolor: 'background.paper',
           border: '1px solid',
           borderColor: 'divider',
-          transition: theme.transitions.create(['border-color', 'box-shadow'], {
+          transition: theme.transitions.create(['border-color'], {
             duration: theme.transitions.duration.shorter,
           }),
           '&:focus-within': {
-            borderColor: 'primary.main',
-            boxShadow: `0 0 0 4px ${theme.palette.primary.main}1f`,
+            borderColor: 'text.primary',
           },
         })}
       >
@@ -306,7 +300,7 @@ export function ChatComposer({
               slotProps={{ input: { disableUnderline: true } }}
               sx={{
                 alignSelf: 'center',
-                '& .MuiInputBase-root': { px: 0.5, py: 0.75, fontSize: 15 },
+                '& .MuiInputBase-root': { px: 0.5, py: 0.75, fontSize: 17 },
               }}
             />
 
@@ -319,10 +313,13 @@ export function ChatComposer({
                     disabled={isBusy}
                     aria-label="Enviar mensagem"
                     sx={{
-                      bgcolor: 'primary.main',
-                      color: 'primary.contrastText',
-                      '&:hover': { bgcolor: 'primary.dark' },
-                      '&:active': { transform: 'scale(0.94)' },
+                      width: 40,
+                      height: 40,
+                      borderRadius: 0,
+                      bgcolor: 'text.primary',
+                      color: 'background.paper',
+                      '&:hover': { bgcolor: 'text.primary', opacity: 0.86 },
+                      '&:active': { transform: 'scale(0.96)' },
                     }}
                   >
                     <SendIcon fontSize="small" />
@@ -336,12 +333,13 @@ export function ChatComposer({
                     onClick={() => void startRecording()}
                     disabled={isBusy}
                     aria-label="Gravar áudio"
-                    sx={(theme) => ({
-                      bgcolor:
-                        theme.palette.mode === 'dark'
-                          ? 'rgba(255,255,255,0.08)'
-                          : 'action.hover',
-                    })}
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: 0,
+                      border: '1px solid',
+                      borderColor: 'divider',
+                    }}
                   >
                     <MicIcon />
                   </IconButton>
@@ -434,12 +432,13 @@ function AudioModeRow({
               onClick={onStop}
               disabled={status !== 'recording'}
               aria-label="Parar gravação"
-              sx={(theme) => ({
-                bgcolor:
-                  theme.palette.mode === 'dark'
-                    ? 'rgba(255,255,255,0.1)'
-                    : 'action.hover',
-              })}
+              sx={{
+                width: 40,
+                height: 40,
+                borderRadius: 0,
+                border: '1px solid',
+                borderColor: 'divider',
+              }}
             >
               <StopIcon />
             </IconButton>
@@ -455,9 +454,12 @@ function AudioModeRow({
             disabled={isBusy || !canSend}
             aria-label="Enviar áudio"
             sx={{
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
-              '&:hover': { bgcolor: 'primary.dark' },
+              width: 40,
+              height: 40,
+              borderRadius: 0,
+              bgcolor: 'text.primary',
+              color: 'background.paper',
+              '&:hover': { bgcolor: 'text.primary', opacity: 0.86 },
               '&.Mui-disabled': {
                 bgcolor: 'action.disabledBackground',
               },
@@ -492,7 +494,7 @@ function Waveform({ levels, active }: { levels: number[]; active: boolean }) {
           sx={{
             width: 2.5,
             height: `${Math.max(18, level * 100)}%`,
-            borderRadius: 999,
+            borderRadius: 0,
             bgcolor: 'text.primary',
             transition: active ? 'height 80ms linear' : 'height 200ms ease',
           }}

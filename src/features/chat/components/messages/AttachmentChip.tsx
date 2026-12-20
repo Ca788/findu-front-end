@@ -27,7 +27,7 @@ export function AttachmentChip({ attachment }: AttachmentChipProps) {
           width={160}
           height={160}
           unoptimized
-          className="rounded-lg object-cover"
+          className="object-cover"
           style={{ width: 160, height: 'auto' }}
         />
       </Link>
@@ -40,7 +40,7 @@ export function AttachmentChip({ attachment }: AttachmentChipProps) {
       target="_blank"
       rel="noopener noreferrer"
       underline="hover"
-      className="inline-flex max-w-full items-center gap-2 rounded-lg border border-divider px-2 py-1"
+      className="inline-flex max-w-full items-center gap-2 border border-divider px-2 py-1"
     >
       <InsertDriveFileIcon fontSize="small" />
       <Typography variant="caption" className="truncate">

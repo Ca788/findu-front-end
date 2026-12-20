@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
+import { FinduMark } from '@/components/brand/FinduMark';
 import Typography from '@mui/material/Typography';
-import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 
 const PHASES = [
   'Processando sua mensagem…',
@@ -61,17 +61,19 @@ export function ThinkingStatus({ urgent = false }: ThinkingStatusProps) {
           },
         }}
       >
-        <AutoAwesomeOutlinedIcon
+        <Box
           sx={{
-            fontSize: 16,
-            color: 'primary.main',
-            animation: 'fu-spark 2.4s ease-in-out infinite',
+            display: 'grid',
+            color: 'text.primary',
+            animation: 'fu-spark 3.2s ease-in-out infinite',
             '@keyframes fu-spark': {
               '0%, 100%': { transform: 'rotate(0deg)' },
               '50%': { transform: 'rotate(18deg)' },
             },
           }}
-        />
+        >
+          <FinduMark size={18} simple />
+        </Box>
       </Box>
       <Typography
         variant="body2"

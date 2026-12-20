@@ -14,7 +14,7 @@ interface ChatListProps {
 export function ChatList({ conversations, isLoading, onArchive }: ChatListProps) {
   if (!isLoading && conversations.length === 0) {
     return (
-      <Paper className="rounded-2xl px-4 py-10 text-center">
+      <Paper className="px-4 py-10 text-center">
         <Typography variant="body2" color="text.secondary">
           Nenhuma conversa ainda. Crie uma para começar.
         </Typography>

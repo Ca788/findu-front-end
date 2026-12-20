@@ -4,8 +4,9 @@ import { ForgotPasswordForm } from '@/features/auth/components/forgotPassword/Fo
 export default function ForgotPasswordPage() {
   return (
     <AuthFormShell
-      title="Recuperar acesso"
-      description="Informe seu email para receber instruções de redefinição."
+      eyebrow="Recuperar acesso"
+      title="Esqueceu a senha?"
+      description="Informe seu e-mail para receber as instruções de redefinição."
     >
       <ForgotPasswordForm />
     </AuthFormShell>

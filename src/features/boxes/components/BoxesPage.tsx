@@ -9,11 +9,15 @@ import Stack from '@mui/material/Stack';
 import AddIcon from '@mui/icons-material/AddOutlined';
 import { AxiosError } from 'axios';
 import { EmptyState } from '@/components/common/EmptyState';
-import { SummaryHero } from '@/components/common/SummaryHero';
+import IconButton from '@mui/material/IconButton';
+import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
+import Typography from '@mui/material/Typography';
+import { PageBand, bandButtonSx } from '@/components/layout/PageBand';
+import { useHiddenValues } from '@/features/preferences/HiddenValuesProvider';
 import { ListSkeleton } from '@/components/common/ListSkeleton';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
 import { DataPagination } from '@/components/common/DataPagination';
-import { PageHeader } from '@/components/common/PageHeader';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AppErrorResultMapper, type ErrorResponse } from '@/infrastructure/AppResponse';
 import { formatBRL } from '@/utils/currency';
@@ -38,6 +42,7 @@ export function BoxesPage() {
   const [archived, setArchived] = useState(false);
   const [celebratingId, setCelebratingId] = useState<string | undefined>();
   const dialogs = useBoxDialogs();
+  const { hidden, toggleHidden, mask } = useHiddenValues();
   const { showSuccess, showError } = useSnackbar();
   const archiveMutation = useArchiveBox();
   const { data, isLoading, isError } = useBoxes({ page, perPage, kind, archived });
@@ -75,44 +80,90 @@ export function BoxesPage() {
     }
   };
 
-  const changeFilter = (next: BoxKind | undefined) => {
-    setKind(next);
+  useEffect(() => {
+    const onPopState = () => {
+      setArchived(false);
+      setPage(1);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const leaveArchived = () => {
+    if (typeof window !== 'undefined' && window.history.state?.finduBoxesArchived) {
+      window.history.back();
+      return;
+    }
+    setArchived(false);
     setPage(1);
   };
 
+  const changeFilter = (next: BoxKind | undefined) => {
+    setKind(next);
+    setPage(1);
+    if (archived) leaveArchived();
+  };
+
   const toggleArchived = () => {
-    setArchived((prev) => !prev);
+    if (archived) {
+      leaveArchived();
+      return;
+    }
+    window.history.pushState({ finduBoxesArchived: true }, '');
+    setArchived(true);
     setPage(1);
   };
 
   return (
-    <Stack spacing={3}>
-      <PageHeader
-        eyebrow="Financeiro"
-        title="Caixinhas"
+    <>
+      <PageBand
+        breadcrumb="Finanças / Caixinhas"
         actions={
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            onClick={dialogs.openCreate}
-            className="w-full sm:w-auto"
+          <IconButton
+            onClick={toggleHidden}
+            aria-label={hidden ? 'Mostrar valores' : 'Ocultar valores'}
+            sx={bandButtonSx}
           >
-            Nova caixinha
-          </Button>
+            {hidden ? <VisibilityOffIcon sx={{ fontSize: 18 }} /> : <VisibilityIcon sx={{ fontSize: 18 }} />}
+          </IconButton>
         }
-      />
+      >
+        <Box
+          sx={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: 3,
+          }}
+        >
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+            <Typography component="h1" sx={{ fontSize: 'clamp(26px, 3vw, 42px)', lineHeight: 1 }}>
+              Caixinhas
+            </Typography>
+            <Typography sx={{ fontSize: 16, fontStyle: 'italic' }}>
+              {boxes.length} {boxes.length === 1 ? 'caixinha' : 'caixinhas'}
+              {totals.withTarget > 0 && ` · ${totals.completed}/${totals.withTarget} metas atingidas`}
+            </Typography>
+          </Box>
 
-      <SummaryHero
-        illustration="coins"
-        label={archived ? 'Arquivadas nesta página' : 'Guardado nesta página'}
-        value={formatBRL(totals.balance)}
-        caption={
-          <>
-            {boxes.length} {boxes.length === 1 ? 'caixinha' : 'caixinhas'}
-            {totals.withTarget > 0 && ` · ${totals.completed}/${totals.withTarget} metas atingidas`}
-          </>
-        }
-      />
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, alignItems: { sm: 'flex-end' } }}>
+            <Typography variant="overline" sx={{ color: '#FFFFFF' }}>
+              {archived ? 'Arquivadas nesta página' : 'Guardado nesta página'}
+            </Typography>
+            <Typography sx={{ fontSize: 'clamp(30px, 3.6vw, 52px)', lineHeight: 1 }}>
+              {mask(formatBRL(totals.balance))}
+            </Typography>
+          </Box>
+        </Box>
+      </PageBand>
+
+      <Stack spacing={3}>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Button variant="contained" startIcon={<AddIcon />} onClick={dialogs.openCreate}>
+          Nova caixinha
+        </Button>
+      </Box>
 
       <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
         <Chip
@@ -203,7 +254,7 @@ export function BoxesPage() {
         }}
       />
       <BoxDetailDialog
-        open={dialogs.mode === 'detail'}
+        open={dialogs.mode === 'detail' || dialogs.mode === 'archive'}
         box={selected}
         onClose={dialogs.close}
         onEdit={dialogs.openEdit}
@@ -221,9 +272,10 @@ export function BoxesPage() {
         confirmLabel={selected?.archived ? 'Restaurar' : 'Arquivar'}
         confirmColor={selected?.archived ? 'primary' : 'warning'}
         isLoading={archiveMutation.isPending}
-        onClose={dialogs.close}
+        onClose={() => (selected ? dialogs.openDetail(selected) : dialogs.close())}
         onConfirm={handleArchive}
       />
-    </Stack>
+      </Stack>
+    </>
   );
 }

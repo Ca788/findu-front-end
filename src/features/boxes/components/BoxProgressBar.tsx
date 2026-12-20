@@ -1,7 +1,6 @@
 'use client';
 
 import LinearProgress from '@mui/material/LinearProgress';
-import { alpha } from '@mui/material/styles';
 import { getBoxIllustration } from '@/features/boxes/constants/boxCatalog';
 import type { Box } from '@/features/boxes/models/box.model';
 
@@ -20,8 +19,7 @@ export function boxProgress(box: Pick<Box, 'target_amount' | 'progress_percent'>
   return { hasTarget, percent, completed: hasTarget && percent >= 100 };
 }
 
-export function BoxProgressBar({ box, height = 8 }: BoxProgressBarProps) {
-  const accent = boxAccent(box);
+export function BoxProgressBar({ box, height = 6 }: BoxProgressBarProps) {
   const { percent } = boxProgress(box);
 
   return (
@@ -30,11 +28,11 @@ export function BoxProgressBar({ box, height = 8 }: BoxProgressBarProps) {
       value={percent}
       sx={{
         height,
-        borderRadius: 999,
-        bgcolor: alpha(accent, 0.18),
+        borderRadius: 0,
+        bgcolor: 'action.selected',
         '& .MuiLinearProgress-bar': {
-          bgcolor: accent,
-          borderRadius: 999,
+          bgcolor: 'text.primary',
+          borderRadius: 0,
           transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
         },
       }}

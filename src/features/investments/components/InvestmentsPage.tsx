@@ -86,7 +86,6 @@ export function InvestmentsPage() {
           label="Patrimônio investido"
           value={formatBRL(current)}
           caption={`${active.length} ${active.length === 1 ? 'ativo' : 'ativos'} · ${gain >= 0 ? '+' : ''}${formatBRL(gain)} de rendimento nesta página`}
-          color={gain >= 0 ? '#10B981' : undefined}
         />
       )}
 

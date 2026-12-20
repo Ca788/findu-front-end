@@ -20,12 +20,13 @@ import InputAdornment from '@mui/material/InputAdornment';
 import Link from '@mui/material/Link';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import FingerprintIcon from '@mui/icons-material/Fingerprint';
 import VisibilityIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOffOutlined';
 import { EmailField } from '@/components/common/EmailField';
-import { AuthBrandPanel } from '@/features/auth/components/AuthBrandPanel';
+import { AuthScreenShell } from '@/features/auth/components/AuthScreenShell';
+import { AuthCard } from '@/features/auth/components/AuthCard';
+import { editorialFieldSx } from '@/features/auth/components/authFieldSx';
 import { requiredEmailSchema } from '@/utils/maskedInput';
 import { useLogin } from '@/features/auth/hooks/useLogin';
 import { useSnackbar } from '@/providers/SnackbarProvider';
@@ -219,284 +220,159 @@ export function LoginForm() {
   const canContinueEmail = requiredEmailSchema.safeParse(emailValue ?? '').success;
   const canContinuePassword = !!passwordValue?.trim();
 
+  const stepIndex = step === 'email' ? 1 : 2;
+
   return (
     <>
-      <Box
-        sx={{
-          minHeight: '100dvh',
-          display: 'flex',
-          flexDirection: { xs: 'column', md: 'row' },
-          bgcolor: '#0B1220',
-          color: '#fff',
-        }}
-      >
-        <AuthBrandPanel />
-        <Box
-          sx={{
-            flex: { xs: '1 1 auto', md: '0 0 520px' },
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: { xs: 'flex-start', md: 'center' },
-            minHeight: '100dvh',
-            px: { xs: 2.5, md: 6 },
-            pt: { xs: 'calc(0.75rem + var(--app-safe-top, 0px))', md: 6 },
-            pb: { xs: 'calc(1.5rem + var(--app-safe-bottom, 0px))', md: 6 },
-            background: {
-              xs: 'radial-gradient(120% 70% at 50% -10%, rgba(47,111,224,0.28) 0%, transparent 55%), linear-gradient(180deg, #102A52 0%, #0B1220 42%, #070B14 100%)',
-              md: '#0B1220',
-            },
-          }}
-        >
-        <Box
-          sx={{
-            display: { xs: 'grid', md: 'none' },
-            gridTemplateColumns: '40px 1fr 40px',
-            alignItems: 'center',
-            mb: 4,
-          }}
-        >
-          <IconButton
-            onClick={handleBack}
-            aria-label="Voltar"
-            sx={{ color: '#fff', justifySelf: 'start' }}
-          >
-            <ArrowBackIcon />
-          </IconButton>
-          <Typography
-            sx={{
-              textAlign: 'center',
-              fontWeight: 600,
-              fontSize: 17,
-              letterSpacing: '-0.01em',
-            }}
-          >
-            Entrar
-          </Typography>
-          <Box />
-        </Box>
-
-        <Box
-          key={step}
-          className="findu-anim-tab-enter"
-          sx={{
-            flex: { xs: 1, md: '0 0 auto' },
-            display: 'flex',
-            flexDirection: 'column',
-            maxWidth: 440,
-            width: '100%',
-            mx: 'auto',
-          }}
-        >
+      <AuthScreenShell>
+        <Box key={step} className="findu-anim-tab-enter" sx={{ width: '100%', display: 'flex', justifyContent: 'center' }}>
           {step === 'email' ? (
-            <Box
-              component="form"
-              onSubmit={handleEmailContinue}
-              noValidate
-              sx={{ display: 'flex', flexDirection: 'column', flex: { xs: 1, md: '0 0 auto' } }}
+            <AuthCard
+              eyebrow={`Entrar · ${stepIndex} de 2`}
+              title="Digite seu e-mail"
+              description="Suas finanças com clareza e um assistente que realmente ajuda."
+              footer={
+                <Typography sx={{ textAlign: 'center', fontSize: 16, color: 'text.secondary' }}>
+                  Não tem conta?{' '}
+                  <Link
+                    component={NextLink}
+                    href={AppRoutePaths.REGISTER}
+                    sx={{ color: 'text.primary', textUnderlineOffset: 3 }}
+                  >
+                    Cadastre-se
+                  </Link>
+                </Typography>
+              }
             >
-              <Typography
-                component="h1"
-                sx={{
-                  fontWeight: 800,
-                  fontSize: { xs: '1.85rem', sm: '2.1rem' },
-                  letterSpacing: '-0.035em',
-                  lineHeight: 1.15,
-                  mb: 3.5,
-                }}
+              <Box
+                component="form"
+                onSubmit={handleEmailContinue}
+                noValidate
+                sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}
               >
-                Digite seu e-mail
-              </Typography>
+                <Controller
+                  name="email"
+                  control={emailForm.control}
+                  render={({ field, fieldState }) => (
+                    <EmailField
+                      label="Seu e-mail"
+                      value={field.value}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      autoFocus
+                      error={!!fieldState.error}
+                      helperText={fieldState.error?.message}
+                      slotProps={{ inputLabel: { shrink: true } }}
+                      sx={editorialFieldSx}
+                    />
+                  )}
+                />
 
-              <Controller
-                name="email"
-                control={emailForm.control}
-                render={({ field, fieldState }) => (
-                  <EmailField
-                    label="Seu e-mail"
-                    value={field.value}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    autoFocus
-                    error={!!fieldState.error}
-                    helperText={fieldState.error?.message}
-                    slotProps={{ inputLabel: { shrink: true } }}
-                    sx={fieldSx}
-                  />
+                <FormControlLabel
+                  sx={{ ml: -0.5, minHeight: 44 }}
+                  control={
+                    <Checkbox
+                      checked={remember}
+                      onChange={(_, checked) => setRemember(checked)}
+                      sx={{ color: 'text.secondary', '&.Mui-checked': { color: 'text.primary' } }}
+                    />
+                  }
+                  label="Lembrar meu e-mail"
+                />
+
+                {bioEnabled && (
+                  <Button
+                    type="button"
+                    variant="outlined"
+                    fullWidth
+                    startIcon={<FingerprintIcon />}
+                    disabled={isLoading || bioLoading}
+                    onClick={() => void handleBiometricLogin()}
+                    sx={{ height: 54 }}
+                  >
+                    {bioLoading ? 'Validando…' : 'Entrar com digital'}
+                  </Button>
                 )}
-              />
 
-              <FormControlLabel
-                sx={{ mt: 2, ml: -0.5, color: 'rgba(255,255,255,0.88)' }}
-                control={
-                  <Checkbox
-                    checked={remember}
-                    onChange={(_, checked) => setRemember(checked)}
-                    sx={{
-                      color: 'rgba(255,255,255,0.45)',
-                      '&.Mui-checked': { color: 'primary.main' },
-                    }}
-                  />
-                }
-                label="Lembrar meu e-mail"
-              />
-
-              {bioEnabled && (
-                <Button
-                  type="button"
-                  variant="outlined"
-                  size="large"
-                  fullWidth
-                  startIcon={<FingerprintIcon />}
-                  disabled={isLoading || bioLoading}
-                  onClick={() => void handleBiometricLogin()}
-                  sx={{
-                    mt: 2,
-                    borderRadius: 999,
-                    py: 1.35,
-                    textTransform: 'none',
-                    fontWeight: 700,
-                    color: '#fff',
-                    borderColor: 'rgba(255,255,255,0.35)',
-                  }}
-                >
-                  {bioLoading ? 'Validando…' : 'Entrar com digital'}
+                <Button type="submit" variant="contained" fullWidth disabled={!canContinueEmail} sx={{ height: 54 }}>
+                  Continuar
                 </Button>
-              )}
-
-              <Box sx={{ flex: 1, display: { md: 'none' } }} />
-
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                fullWidth
-                disabled={!canContinueEmail}
-                sx={continueBtnSx}
-              >
-                Continuar
-              </Button>
-
-              <Typography
-                variant="body2"
-                align="center"
-                sx={{ mt: 2, color: 'rgba(255,255,255,0.7)' }}
-              >
-                Não tem conta?{' '}
-                <Link
-                  component={NextLink}
-                  href={AppRoutePaths.REGISTER}
-                  sx={{ color: '#fff', fontWeight: 700 }}
-                >
-                  Cadastre-se
-                </Link>
-              </Typography>
-            </Box>
+              </Box>
+            </AuthCard>
           ) : (
-            <Box
-              component="form"
-              onSubmit={handlePasswordContinue}
-              noValidate
-              sx={{ display: 'flex', flexDirection: 'column', flex: { xs: 1, md: '0 0 auto' } }}
+            <AuthCard
+              eyebrow={`Entrar · ${stepIndex} de 2`}
+              title="Digite sua senha"
+              description={email}
+              footer={
+                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.25, alignItems: 'center' }}>
+                  <Link
+                    component={NextLink}
+                    href={AppRoutePaths.FORGOT_PASSWORD}
+                    sx={{ color: 'text.primary', fontSize: 15, textUnderlineOffset: 3 }}
+                  >
+                    Esqueci minha senha
+                  </Link>
+                  <Link
+                    component="button"
+                    type="button"
+                    onClick={handleBack}
+                    sx={{ color: 'text.secondary', fontSize: 15, textUnderlineOffset: 3 }}
+                  >
+                    Trocar e-mail
+                  </Link>
+                </Box>
+              }
             >
-              <Button
-                type="button"
-                onClick={handleBack}
-                startIcon={<ArrowBackIcon />}
-                sx={{
-                  display: { xs: 'none', md: 'inline-flex' },
-                  alignSelf: 'flex-start',
-                  mb: 2,
-                  px: 0,
-                  color: 'rgba(255,255,255,0.8)',
-                  fontWeight: 600,
-                }}
+              <Box
+                component="form"
+                onSubmit={handlePasswordContinue}
+                noValidate
+                sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}
               >
-                Trocar e-mail
-              </Button>
-              <Typography
-                component="h1"
-                sx={{
-                  fontWeight: 800,
-                  fontSize: { xs: '1.85rem', sm: '2.1rem' },
-                  letterSpacing: '-0.035em',
-                  lineHeight: 1.15,
-                  mb: 1,
-                }}
-              >
-                Digite sua senha
-              </Typography>
-              <Typography
-                sx={{
-                  color: 'rgba(255,255,255,0.65)',
-                  mb: 3.5,
-                  fontSize: 14,
-                }}
-              >
-                {email}
-              </Typography>
-
-              <TextField
-                label="Sua senha"
-                placeholder="Digite sua senha"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password"
-                autoFocus
-                fullWidth
-                {...passwordForm.register('password')}
-                error={!!passwordForm.formState.errors.password}
-                helperText={passwordForm.formState.errors.password?.message}
-                slotProps={{
-                  inputLabel: { shrink: true },
-                  input: {
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                          onClick={() => setShowPassword((v) => !v)}
-                          edge="end"
-                          sx={{ color: 'rgba(255,255,255,0.7)' }}
-                        >
-                          {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
-                        </IconButton>
-                      </InputAdornment>
-                    ),
-                  },
-                }}
-                sx={fieldSx}
-              />
-
-              <Box sx={{ flex: 1, display: { md: 'none' } }} />
-
-              <Button
-                type="submit"
-                variant="contained"
-                size="large"
-                fullWidth
-                disabled={!canContinuePassword || isLoading || bioLoading}
-                sx={continueBtnSx}
-              >
-                {isLoading ? 'Entrando…' : 'Continuar'}
-              </Button>
-
-              <Typography align="center" sx={{ mt: 2 }}>
-                <Link
-                  component={NextLink}
-                  href={AppRoutePaths.FORGOT_PASSWORD}
-                  sx={{
-                    color: '#fff',
-                    fontWeight: 600,
-                    fontSize: 14,
-                    textDecoration: 'none',
+                <TextField
+                  label="Sua senha"
+                  placeholder="Digite sua senha"
+                  type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  autoFocus
+                  fullWidth
+                  {...passwordForm.register('password')}
+                  error={!!passwordForm.formState.errors.password}
+                  helperText={passwordForm.formState.errors.password?.message}
+                  slotProps={{
+                    inputLabel: { shrink: true },
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                            onClick={() => setShowPassword((v) => !v)}
+                            edge="end"
+                          >
+                            {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    },
                   }}
+                  sx={editorialFieldSx}
+                />
+
+                <Button
+                  type="submit"
+                  variant="contained"
+                  fullWidth
+                  disabled={!canContinuePassword || isLoading || bioLoading}
+                  sx={{ height: 54 }}
                 >
-                  Esqueci minha senha
-                </Link>
-              </Typography>
-            </Box>
+                  {isLoading ? 'Entrando…' : 'Continuar'}
+                </Button>
+              </Box>
+            </AuthCard>
           )}
         </Box>
-        </Box>
-      </Box>
+      </AuthScreenShell>
 
       <Dialog open={enableDialogOpen} onClose={handleSkipBiometric}>
         <DialogTitle>Usar digital?</DialogTitle>
@@ -516,30 +392,3 @@ export function LoginForm() {
   );
 }
 
-const fieldSx = {
-  '& .MuiOutlinedInput-root': {
-    color: '#fff',
-    borderRadius: 2,
-    '& fieldset': { borderColor: 'rgba(255,255,255,0.35)' },
-    '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.55)' },
-    '&.Mui-focused fieldset': { borderColor: 'primary.main' },
-  },
-  '& .MuiInputLabel-root': { color: 'rgba(255,255,255,0.7)' },
-  '& .MuiInputLabel-root.Mui-focused': { color: 'primary.light' },
-  '& .MuiFormHelperText-root': { color: 'error.light' },
-  '& input::placeholder': { color: 'rgba(255,255,255,0.4)', opacity: 1 },
-} as const;
-
-const continueBtnSx = {
-  mt: 1,
-  py: 1.5,
-  borderRadius: 999,
-  textTransform: 'none',
-  fontWeight: 700,
-  fontSize: 16,
-  bgcolor: 'primary.main',
-  '&.Mui-disabled': {
-    bgcolor: 'rgba(255,255,255,0.12)',
-    color: 'rgba(255,255,255,0.35)',
-  },
-} as const;

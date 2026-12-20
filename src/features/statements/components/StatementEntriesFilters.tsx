@@ -16,7 +16,6 @@ import {
   DEFAULT_ENTRY_FILTERS,
   hasActiveEntryFilters,
   type EntryFilterSource,
-  type EntryFilterStatus,
   type EntryFilterType,
   type StatementEntryFilters,
 } from '@/features/statements/models/entryFilters.model';
@@ -33,7 +32,7 @@ const chipSx = {
   minWidth: 0,
   px: 1,
   py: 0.75,
-  borderRadius: '999px !important',
+  borderRadius: '0 !important',
   border: '1px solid',
   borderColor: 'divider',
   fontSize: '0.8rem',
@@ -75,29 +74,8 @@ export function StatementEntriesFilters({
             ),
           },
         }}
-        sx={{
-          '& .MuiOutlinedInput-root': { borderRadius: 999 },
-        }}
-      />
 
-      <ToggleButtonGroup
-        exclusive
-        size="small"
-        fullWidth
-        value={filters.status}
-        onChange={(_, next: EntryFilterStatus | null) => next && patch('status', next)}
-        sx={{ gap: 1, '& .MuiToggleButtonGroup-grouped': { margin: 0 } }}
-      >
-        <ToggleButton value="all" sx={chipSx}>
-          Todos
-        </ToggleButton>
-        <ToggleButton value="pending" sx={chipSx}>
-          Pendentes
-        </ToggleButton>
-        <ToggleButton value="paid" sx={chipSx}>
-          Pagos
-        </ToggleButton>
-      </ToggleButtonGroup>
+      />
 
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs text-black/55 dark:text-white/55">

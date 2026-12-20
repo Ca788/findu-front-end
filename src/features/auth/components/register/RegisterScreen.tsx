@@ -4,8 +4,9 @@ import { RegisterForm } from '@/features/auth/components/register/RegisterForm';
 export function RegisterScreen() {
   return (
     <AuthFormShell
-      title="Criar conta"
-      description="Comece a organizar suas finanças em segundos."
+      eyebrow="Criar conta"
+      title="Comece pelo básico"
+      description="Leva menos de um minuto. Depois o assistente cuida do resto."
     >
       <RegisterForm />
     </AuthFormShell>

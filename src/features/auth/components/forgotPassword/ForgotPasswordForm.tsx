@@ -15,6 +15,7 @@ import Link from '@mui/material/Link';
 import { requestPasswordReset } from '@/features/auth/gateway/auth.gateway';
 import { useSnackbar } from '@/providers/SnackbarProvider';
 import { AppRoutePaths } from '@/constants/AppRoutePaths';
+import { editorialFieldSx } from '@/features/auth/components/authFieldSx';
 import {
   AppErrorResultMapper,
   type ErrorResponse,
@@ -70,6 +71,8 @@ export function ForgotPasswordForm() {
               onBlur={field.onBlur}
               error={!!fieldState.error || !!errors.email}
               helperText={fieldState.error?.message}
+              slotProps={{ inputLabel: { shrink: true } }}
+              sx={editorialFieldSx}
             />
           )}
         />
