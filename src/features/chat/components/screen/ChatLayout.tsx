@@ -16,7 +16,6 @@ export function ChatLayout({ topbar, messages, suggestions, composer }: ChatLayo
 
   return (
     <Box
-      className="findu-aurora-glow"
       sx={{
         flex: 1,
         minHeight: 0,
