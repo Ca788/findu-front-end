@@ -173,10 +173,9 @@ export function getTheme(mode: ThemeMode): Theme {
             backgroundColor: 'transparent',
             '& .MuiOutlinedInput-notchedOutline': { borderColor: t.line },
             '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: t.ink },
-            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
-              borderColor: t.ink,
-              borderWidth: 1,
-            },
+            // Sem borderWidth aqui: a largura é de quem desenha o campo,
+            // senão o foco redesenha as quatro bordas do campo editorial.
+            '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: t.ink },
           },
         },
       },

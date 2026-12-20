@@ -14,6 +14,7 @@ export const editorialFieldSx: SxProps<Theme> = {
     color: 'text.secondary',
     mb: 0.75,
     '&.Mui-focused': { color: 'text.secondary' },
+    '&.Mui-error': { color: 'error.main' },
   },
   '& .MuiOutlinedInput-root': {
     fontFamily: FONT_BODY,
@@ -28,9 +29,20 @@ export const editorialFieldSx: SxProps<Theme> = {
     '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'text.primary' },
     '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
       borderColor: 'text.primary',
-      borderBottomWidth: 2,
+      borderWidth: '0 0 2px',
     },
-    '& input': { padding: '8px 0 10px' },
+    '&.Mui-error .MuiOutlinedInput-notchedOutline': { borderColor: 'error.main' },
+    '&.Mui-disabled .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' },
+    '& input': {
+      padding: '8px 0 10px',
+      // O autofill do Chrome pinta fundo e texto próprios: devolve os do tema.
+      '&:-webkit-autofill': {
+        WebkitTextFillColor: 'var(--mui-palette-text-primary)',
+        WebkitBoxShadow: '0 0 0 1000px var(--mui-palette-background-paper) inset',
+        caretColor: 'var(--mui-palette-text-primary)',
+      },
+    },
   },
+  '& .MuiInputAdornment-root': { marginLeft: 0 },
   '& .MuiFormHelperText-root': { fontFamily: FONT_LABEL, mx: 0 },
 };
