@@ -24,6 +24,12 @@ export interface AppNavItem {
   exact?: boolean;
 }
 
+/** Posição do item na tracklist do menu — "01", "02"… */
+export function navItemNumber(item: AppNavItem): string {
+  const index = appNavItems.indexOf(item);
+  return String(index + 1).padStart(2, '0');
+}
+
 export interface MobileTabNavItem {
   label: string;
   href: string;
@@ -127,7 +133,7 @@ export const mobileTabNavItems: MobileTabNavItem[] = [
       pathname.startsWith(`${AppRoutePaths.STATEMENTS}/`),
   },
   {
-    label: 'Chat',
+    label: 'Assistente',
     href: AppRoutePaths.CHAT,
     icon: AutoAwesomeIcon,
     featured: true,
@@ -135,11 +141,11 @@ export const mobileTabNavItems: MobileTabNavItem[] = [
       pathname === AppRoutePaths.CHAT || pathname.startsWith(`${AppRoutePaths.CHAT}/c`),
   },
   {
-    label: 'Metas',
-    href: AppRoutePaths.BUDGETS,
-    icon: SavingsIcon,
+    label: 'Caixinhas',
+    href: AppRoutePaths.BOXES,
+    icon: Inventory2Icon,
     isActive: (pathname) =>
-      pathname === AppRoutePaths.BUDGETS || pathname.startsWith(`${AppRoutePaths.BUDGETS}/`),
+      pathname === AppRoutePaths.BOXES || pathname.startsWith(`${AppRoutePaths.BOXES}/`),
   },
   {
     label: 'Mais',
@@ -160,8 +166,8 @@ export const mobileTabNavItems: MobileTabNavItem[] = [
       pathname.startsWith(`${AppRoutePaths.RECEIPTS}/`) ||
       pathname === AppRoutePaths.INVESTMENTS ||
       pathname.startsWith(`${AppRoutePaths.INVESTMENTS}/`) ||
-      pathname === AppRoutePaths.BOXES ||
-      pathname.startsWith(`${AppRoutePaths.BOXES}/`) ||
+      pathname === AppRoutePaths.BUDGETS ||
+      pathname.startsWith(`${AppRoutePaths.BUDGETS}/`) ||
       pathname.startsWith(APP_CHAT_HISTORY_PATH),
   },
 ];
@@ -194,9 +200,9 @@ export const moreOrganizeItems: AppNavItem[] = [
     icon: ShowChartIcon,
   },
   {
-    label: 'Caixinhas',
-    href: AppRoutePaths.BOXES,
-    icon: Inventory2Icon,
+    label: 'Orçamentos',
+    href: AppRoutePaths.BUDGETS,
+    icon: SavingsIcon,
   },
 ];
 

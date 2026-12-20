@@ -4,9 +4,13 @@ import NextLink from 'next/link';
 import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
 import Tooltip from '@mui/material/Tooltip';
-import type { AppNavItem } from '@/components/layout/app-shell/appNavItems';
+import Typography from '@mui/material/Typography';
+import {
+  navItemNumber,
+  type AppNavItem,
+} from '@/components/layout/app-shell/appNavItems';
+import { FONT_LABEL } from '@/theme/tokens';
 
 interface AppDrawerItemProps {
   item: AppNavItem;
@@ -15,11 +19,12 @@ interface AppDrawerItemProps {
   onSelect?: () => void;
 }
 
+/** Linha da tracklist: o número em Inter, o nome em Tinos. */
 export function AppDrawerItem({ item, active, collapsed, onSelect }: AppDrawerItemProps) {
   const Icon = item.icon;
 
   return (
-    <ListItem disablePadding sx={{ mb: 0.25 }}>
+    <ListItem disablePadding>
       <Tooltip
         title={item.label}
         placement="right"
@@ -33,34 +38,49 @@ export function AppDrawerItem({ item, active, collapsed, onSelect }: AppDrawerIt
           selected={active}
           onClick={onSelect}
           aria-label={item.label}
+          aria-current={active ? 'page' : undefined}
           sx={{
-            minHeight: 44,
-            borderRadius: 999,
+            minHeight: 40,
+            py: 1.125,
+            px: 1.5,
+            gap: 1.5,
+            alignItems: 'baseline',
             justifyContent: collapsed ? 'center' : 'flex-start',
-            px: collapsed ? 1.5 : 2,
-            mx: collapsed ? 0.5 : 1,
+            bgcolor: active ? 'text.primary' : 'transparent',
+            color: active ? 'background.paper' : 'text.primary',
+            '&.Mui-selected': {
+              bgcolor: 'text.primary',
+              color: 'background.paper',
+              '&:hover': { bgcolor: 'text.primary' },
+            },
+            '&:hover': { bgcolor: active ? 'text.primary' : 'action.hover' },
           }}
         >
-          <ListItemIcon
-            sx={{
-              minWidth: 0,
-              mr: collapsed ? 0 : 1.75,
-              justifyContent: 'center',
-              color: active ? 'primary.main' : 'text.secondary',
-            }}
-          >
-            <Icon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText
-            primary={item.label}
-            aria-hidden={collapsed}
-            slotProps={{
-              primary: {
-                sx: { fontSize: 14, fontWeight: active ? 600 : 500 },
-              },
-            }}
-            sx={{ display: collapsed ? 'none' : 'block', my: 0 }}
-          />
+          {collapsed ? (
+            <ListItemIcon sx={{ minWidth: 0, color: 'inherit', justifyContent: 'center' }}>
+              <Icon fontSize="small" />
+            </ListItemIcon>
+          ) : (
+            <>
+              <Typography
+                component="span"
+                aria-hidden
+                sx={{
+                  fontFamily: FONT_LABEL,
+                  fontSize: 11,
+                  fontWeight: 500,
+                  width: 18,
+                  flexShrink: 0,
+                  opacity: 0.7,
+                }}
+              >
+                {navItemNumber(item)}
+              </Typography>
+              <Typography component="span" sx={{ fontSize: 17, lineHeight: 1.2 }}>
+                {item.label}
+              </Typography>
+            </>
+          )}
         </ListItemButton>
       </Tooltip>
     </ListItem>

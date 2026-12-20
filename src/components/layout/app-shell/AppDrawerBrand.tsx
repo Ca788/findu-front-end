@@ -1,13 +1,13 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import Box from '@mui/material/Box';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
-import Typography from '@mui/material/Typography';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { AppRoutePaths } from '@/constants/AppRoutePaths';
+import { FinduMark } from '@/components/brand/FinduMark';
+import { FinduWordmark } from '@/components/brand/FinduWordmark';
 
 interface AppDrawerBrandProps {
   collapsed: boolean;
@@ -17,36 +17,27 @@ interface AppDrawerBrandProps {
 export function AppDrawerBrand({ collapsed, onClose }: AppDrawerBrandProps) {
   return (
     <Box
-      className={`flex items-center gap-2 px-3 ${collapsed ? 'justify-center' : ''}`}
-      sx={{ height: 'var(--app-header-height)', flexShrink: 0 }}
+      sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1,
+        px: collapsed ? 0 : 1.5,
+        justifyContent: collapsed ? 'center' : 'flex-start',
+        height: 'var(--app-header-height)',
+        flexShrink: 0,
+      }}
     >
-      <Link href={AppRoutePaths.DASHBOARD} className="flex items-center gap-2 no-underline text-inherit">
-        <Image
-          src="/logo.webp"
-          alt="Findu"
-          width={32}
-          height={32}
-          priority
-          className="h-8 w-8 rounded-md object-contain"
-        />
-        {!collapsed && (
-          <Typography
-            variant="subtitle1"
-            component="span"
-            sx={{ fontWeight: 600, letterSpacing: '-0.01em' }}
-          >
-            Findu
-          </Typography>
-        )}
-      </Link>
+      <Box
+        component={Link}
+        href={AppRoutePaths.DASHBOARD}
+        aria-label="Findu"
+        sx={{ display: 'flex', alignItems: 'center', textDecoration: 'none', color: 'text.primary' }}
+      >
+        {collapsed ? <FinduMark size={30} /> : <FinduWordmark fontSize={22} markSize={30} />}
+      </Box>
       {onClose && (
         <Tooltip title="Fechar menu">
-          <IconButton
-            onClick={onClose}
-            aria-label="Fechar menu"
-            size="small"
-            className="ml-auto"
-          >
+          <IconButton onClick={onClose} aria-label="Fechar menu" size="small" sx={{ ml: 'auto' }}>
             <CloseRoundedIcon />
           </IconButton>
         </Tooltip>

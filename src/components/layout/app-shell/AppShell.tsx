@@ -15,6 +15,7 @@ import { isImmersiveChatPath } from '@/components/layout/app-shell/appNavItems';
 import { AppRoutePaths } from '@/constants/AppRoutePaths';
 import { RecentConversationsDrawer } from '@/features/chat/components/conversations/RecentConversationsDrawer';
 import { useChatInboxChannel } from '@/features/chat/hooks/useChatInboxChannel';
+import { FloatingAssistant } from '@/features/assistant/components/FloatingAssistant';
 
 interface AppShellProps {
   children: ReactNode;
@@ -92,6 +93,7 @@ function AppShellLayout({ children }: AppShellProps) {
         </Box>
         <AppBottomNav />
       </Box>
+      <FloatingAssistant />
     </Box>
   );
 }

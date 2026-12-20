@@ -25,6 +25,7 @@ import { ChatGreeting } from '@/features/chat/components/screen/ChatGreeting';
 import { ChatLayout } from '@/features/chat/components/screen/ChatLayout';
 import { SuggestedPromptsSwiper } from '@/features/chat/components/screen/SuggestedPromptsSwiper';
 import type { ChatSuggestedPrompt } from '@/features/chat/constants/chatSuggestedPrompts';
+import { takeAssistantHandoff } from '@/features/assistant/constants/assistantHandoff';
 import type {
   ChatMessage,
   MessageAction,
@@ -88,6 +89,17 @@ export function ChatConversationPage({ conversationId: initialId }: ChatConversa
     (input: SendMessageInput) => (conversationId ? send(input) : startConversation(input)),
     [conversationId, send, startConversation],
   );
+
+  // Pergunta feita na caixa flutuante do desktop: o chat em tela cheia a envia.
+  useEffect(() => {
+    if (conversationId) return;
+    const message = takeAssistantHandoff();
+    if (!message) return;
+    const timer = window.setTimeout(() => void handleSubmit({ body: message }), 0);
+    return () => window.clearTimeout(timer);
+    // Só na montagem: o handoff é consumido uma única vez.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleSelectPrompt = useCallback(
     (prompt: ChatSuggestedPrompt) => {
